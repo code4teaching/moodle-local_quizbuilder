@@ -14,6 +14,16 @@ and what they mean for the questions you write.
 - Address students directly and informally (in German: „du“).
 - Use short sentences. One question asks one thing.
 
+## Every question stands alone
+
+Quizzes shuffle their questions, so students meet them in any order.
+
+- Every question must be answerable on its own. Never refer to another question
+  ("as in question 3", "the table above", "the next question").
+- If several questions share a text, a table, a requirements list or an image, put it into every question
+  that needs it.
+- Do not build a question on the answer to another question.
+
 ## Moodle XML
 
 - Start the file with a category question: `$course$/top/<category name>`.

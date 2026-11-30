@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.2 (2026-11-30)
+
+- Rules (`rules.md`): new section "Every question stands alone". Quizzes shuffle their questions, so every
+  question must be answerable on its own; shared texts, tables or images go into every question that needs them.
+  The rules version changes, so assistants have to read the rules again.
+
 ## 0.4.1 (2026-11-19)
 
 - `replace_quiz_questions` removes the old slots without PHP warnings (fresh quiz structure for each removal).

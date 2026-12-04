@@ -23,7 +23,7 @@ Moodle core cannot import questions or create quizzes through web services. This
 | `local_quizbuilder_create_quiz` | Creates a quiz in a course section (attempts, question behaviour, shuffling, time limit, grade, open/close dates, review options). |
 | `local_quizbuilder_add_quiz_questions` | Adds questions to a quiz, either by ID or all current questions of a category. |
 | `local_quizbuilder_add_random_questions` | Adds random questions from a category to a quiz: every attempt draws its own questions. |
-| `local_quizbuilder_replace_quiz_questions` | Replaces all questions of a quiz (not after attempts); deletes old questions no other quiz uses. |
+| `local_quizbuilder_replace_quiz_questions` | Replaces all questions of a quiz with fixed and/or random ones (not after attempts); deletes old questions no other quiz uses, also those of categories old random slots drew from. |
 | `local_quizbuilder_export_quiz_questions` | Returns the questions of a quiz as Moodle XML (all types, quiz order) and its main settings. |
 | `local_quizbuilder_create_choice` | Creates a choice activity, e.g. a poll where students show which lesson they are working on. |
 

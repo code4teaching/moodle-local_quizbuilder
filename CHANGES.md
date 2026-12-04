@@ -1,7 +1,11 @@
 # Changes
 
-## 0.4.2 (2026-11-30)
+## 0.5.0 (2026-12-04)
 
+- `replace_quiz_questions` also handles random questions: new parameter `random` (category and number) adds
+  random slots after the fixed questions, so quizzes with random questions can be replaced as well. The numbers are
+  checked before anything is removed. With `deleteold`, the questions of categories the old random slots drew from
+  are deleted too, unless another quiz still draws from that category or uses them. `removed` now counts all slots.
 - Rules (`rules.md`): new section "Every question stands alone". Quizzes shuffle their questions, so every
   question must be answerable on its own; shared texts, tables or images go into every question that needs them.
   The rules version changes, so assistants have to read the rules again.

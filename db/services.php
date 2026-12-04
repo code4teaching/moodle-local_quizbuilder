@@ -54,8 +54,9 @@ $functions = [
     ],
     'local_quizbuilder_replace_quiz_questions' => [
         'classname'    => 'local_quizbuilder\external\replace_quiz_questions',
-        'description'  => 'Replaces all questions of a quiz (for example after the quiz file was revised). ' .
-            'Settings stay; refused once the quiz has attempts. Old questions no other quiz uses are deleted.',
+        'description'  => 'Replaces all questions of a quiz (for example after the quiz file was revised), with fixed ' .
+            'and/or random questions. Settings stay; refused once the quiz has attempts. Old questions no other quiz ' .
+            'uses are deleted.',
         'type'         => 'write',
         'capabilities' => 'mod/quiz:manage',
     ],

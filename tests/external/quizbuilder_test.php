@@ -359,6 +359,66 @@ final class quizbuilder_test extends \advanced_testcase {
     }
 
     /**
+     * A quiz with random questions can be replaced: new fixed and random questions, the old random questions
+     * (their category is no longer used) are deleted.
+     */
+    public function test_replace_quiz_questions_random(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $first = $this->import_fixture($course);
+        $quiz = external_api::clean_returnvalue(
+            create_quiz::execute_returns(),
+            create_quiz::execute($course->id, 1, 'Quiz', '', 0)
+        );
+        add_random_questions::execute($quiz['cmid'], $first['categoryid'], 2);
+        $this->assertSame([(int)$first['categoryid']], replace_quiz_questions::random_categories($quiz['quizid']));
+
+        $second = $this->import_fixture($course);
+        $result = external_api::clean_returnvalue(
+            replace_quiz_questions::execute_returns(),
+            replace_quiz_questions::execute(
+                $quiz['cmid'],
+                [$second['questionids'][0]],
+                1,
+                0,
+                [['categoryid' => $second['categoryid'], 'number' => 1]]
+            )
+        );
+        $this->assertSame(2, $result['count']);
+        $this->assertSame(2, $result['removed']);
+        $this->assertSame(2, $DB->count_records('quiz_slots', ['quizid' => $quiz['quizid']]));
+        $this->assertSame([(int)$second['categoryid']], replace_quiz_questions::random_categories($quiz['quizid']));
+        if ((int)$first['categoryid'] !== (int)$second['categoryid']) {
+            foreach ($first['questionids'] as $id) {
+                $this->assertFalse($DB->record_exists('question', ['id' => $id]));
+            }
+        }
+        $this->assertTrue($DB->record_exists('question', ['id' => $second['questionids'][0]]));
+    }
+
+    /**
+     * More random questions than the category holds: refused before anything is removed.
+     */
+    public function test_replace_quiz_questions_random_too_many(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $import = $this->import_fixture($course);
+        $quiz = create_quiz::execute($course->id, 1, 'Quiz', '', 0);
+        add_quiz_questions::execute($quiz['cmid'], $import['questionids'], 0, 0, 0);
+        try {
+            replace_quiz_questions::execute($quiz['cmid'], [], 1, 0, [['categoryid' => $import['categoryid'], 'number' => 9]]);
+            $this->fail('accepted');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('invalidrandomnumber', $e->errorcode);
+        }
+        $this->assertSame(3, $DB->count_records('quiz_slots', ['quizid' => $quiz['quizid']]));
+    }
+
+    /**
      * Without new questions nothing changes.
      */
     public function test_replace_quiz_questions_none(): void {

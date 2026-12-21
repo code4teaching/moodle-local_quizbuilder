@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_quizbuilder';
-$plugin->version   = 2026120400;
+$plugin->version   = 2026122100;
 $plugin->requires  = 2025041400; // Moodle 5.0 (question banks as activities).
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.5.0';
+$plugin->release   = '0.6.0';

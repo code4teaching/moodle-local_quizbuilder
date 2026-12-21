@@ -74,6 +74,12 @@ $functions = [
         'type'         => 'write',
         'capabilities' => 'mod/quiz:manage',
     ],
+    'local_quizbuilder_set_visibility' => [
+        'classname'    => 'local_quizbuilder\external\set_visibility',
+        'description'  => 'Shows or hides an activity, for example to release a quiz to the students.',
+        'type'         => 'write',
+        'capabilities' => 'moodle/course:activityvisibility',
+    ],
     'local_quizbuilder_create_choice' => [
         'classname'    => 'local_quizbuilder\external\create_choice',
         'description'  => 'Creates a choice (poll) in a course section.',

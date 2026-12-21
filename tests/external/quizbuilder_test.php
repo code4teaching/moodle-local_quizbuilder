@@ -34,6 +34,7 @@ use core_external\external_api;
 #[\PHPUnit\Framework\Attributes\CoversClass(create_choice::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(replace_quiz_questions::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(export_quiz_questions::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(set_visibility::class)]
 final class quizbuilder_test extends \advanced_testcase {
     /**
      * Imports the fixture questions into a new course.
@@ -475,5 +476,43 @@ final class quizbuilder_test extends \advanced_testcase {
         // The quiz is hidden, so a student is stopped before the capability check; either way nothing is exported.
         $this->expectException(\moodle_exception::class);
         export_quiz_questions::execute($quiz['cmid']);
+    }
+
+    /**
+     * A hidden quiz can be shown and hidden again.
+     */
+    public function test_set_visibility(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $quiz = external_api::clean_returnvalue(
+            create_quiz::execute_returns(),
+            create_quiz::execute($course->id, 1, 'Quiz', '', 0)
+        );
+        $this->assertSame(0, (int)get_fast_modinfo($course->id)->get_cm($quiz['cmid'])->visible);
+
+        $result = set_visibility::execute($quiz['cmid'], 1);
+        $result = external_api::clean_returnvalue(set_visibility::execute_returns(), $result);
+        $this->assertSame(1, $result['visible']);
+        $this->assertSame(1, $result['sectionvisible']);
+        $this->assertSame(1, (int)get_fast_modinfo($course->id)->get_cm($quiz['cmid'])->visible);
+
+        $result = external_api::clean_returnvalue(set_visibility::execute_returns(), set_visibility::execute($quiz['cmid'], 0));
+        $this->assertSame(0, $result['visible']);
+    }
+
+    /**
+     * Students cannot show activities.
+     */
+    public function test_set_visibility_requires_capability(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $quiz = create_quiz::execute($course->id, 1, 'Quiz', '', 0);
+        $student = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $this->setUser($student);
+
+        $this->expectException(\moodle_exception::class);
+        set_visibility::execute($quiz['cmid'], 1);
     }
 }

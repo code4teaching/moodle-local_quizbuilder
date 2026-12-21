@@ -1,5 +1,12 @@
 # Changes
 
+## 0.6.0 (2026-12-21)
+
+- New `set_visibility`: shows or hides an activity, for example to release a quiz to the students. Moodle core
+  offers this only as an AJAX function (`core_course_edit_module`), which cannot be added to an external service.
+  Requires `moodle/course:activityvisibility`. Returns whether the section is visible, because students cannot see
+  an activity in a hidden section.
+
 ## 0.5.0 (2026-12-04)
 
 - `replace_quiz_questions` also handles random questions: new parameter `random` (category and number) adds

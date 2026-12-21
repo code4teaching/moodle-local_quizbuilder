@@ -25,6 +25,7 @@ Moodle core cannot import questions or create quizzes through web services. This
 | `local_quizbuilder_add_random_questions` | Adds random questions from a category to a quiz: every attempt draws its own questions. |
 | `local_quizbuilder_replace_quiz_questions` | Replaces all questions of a quiz with fixed and/or random ones (not after attempts); deletes old questions no other quiz uses, also those of categories old random slots drew from. |
 | `local_quizbuilder_export_quiz_questions` | Returns the questions of a quiz as Moodle XML (all types, quiz order) and its main settings. |
+| `local_quizbuilder_set_visibility` | Shows or hides an activity, e.g. to release a quiz to the students. |
 | `local_quizbuilder_create_choice` | Creates a choice activity, e.g. a poll where students show which lesson they are working on. |
 
 ## Requirements
@@ -50,6 +51,7 @@ Every function checks the capabilities of the token's user in the target course,
 - `add_random_questions`: `mod/quiz:manage` and `moodle/question:useall` in the category's question bank
 - `replace_quiz_questions`: `mod/quiz:manage`, `moodle/question:useall` for the new and `moodle/question:editall` (or own) for deleting the old questions
 - `export_quiz_questions`: `mod/quiz:manage` and `moodle/question:viewall` (or own) for every question
+- `set_visibility`: `moodle/course:activityvisibility` in the activity
 - `create_choice`: `moodle/course:manageactivities` and `mod/choice:addinstance`
 
 New activities are created hidden by default.

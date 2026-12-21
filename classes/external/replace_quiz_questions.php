@@ -78,6 +78,7 @@ class replace_quiz_questions extends external_api {
      * @param array $questionids
      * @param int $deleteold
      * @param int $dryrun
+     * @param array $random random questions to add after the fixed ones (categoryid, number)
      * @return array
      */
     public static function execute(
